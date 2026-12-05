@@ -1666,3 +1666,43 @@ html.bn .checks p{font-size:16px;line-height:1.7}
 .cdl div{grid-template-columns:168px minmax(0,1fr)}
 .cdl dd a{overflow-wrap:anywhere}
 @media (max-width:480px){.cdl div{grid-template-columns:1fr;gap:2px;padding:12px 0}}
+
+/* phone menu: Solutions and Industries open to show their pages */
+.mnav .m-row{display:flex;align-items:center;border-bottom:1px solid rgba(200,210,226,.12)}
+.mnav .m-row>a{flex:1;min-width:0;border-bottom:0}
+.mnav .m-tg{flex:none;width:48px;height:48px;margin-right:-10px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;color:#E3E8F0;cursor:pointer;border-radius:4px}
+.mnav .m-tg:focus-visible{outline:2px solid var(--brass-l);outline-offset:2px}
+.mnav .m-tg svg{transition:transform .2s}
+.mnav .m-tg[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mnav ul.m-list{padding:4px 0 10px 18px;border-bottom:1px solid rgba(200,210,226,.12)}
+.mnav .m-list a{font-size:16px;padding:10px 0;border-bottom:0;color:#C9D2E0}
+.mnav .m-list a[aria-current="page"]{color:var(--brass-l)}
+html.bn .mnav .m-list a{font-size:17px}
+@media (prefers-reduced-motion:reduce){.mnav .m-tg svg{transition:none}}
+
+/* the corner buttons step aside while the phone menu is open */
+html:has(#mnav:not([hidden])) .fab,html:has(#mnav:not([hidden])) .fab-top{display:none!important}
+
+/* footer: one centred line, the year follows the visitor's date */
+.ft-bottom{justify-content:center;text-align:center}
+
+/* desktop menu: a small arrow says Solutions and Industries open; it turns as the menu opens */
+.nav .has-sub>a::after{content:"";display:inline-block;width:6px;height:6px;margin-left:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);opacity:.75;transition:transform .2s}
+.nav .has-sub:hover>a::after,.nav .has-sub:focus-within>a::after{transform:translateY(1px) rotate(-135deg)}
+@media (prefers-reduced-motion:reduce){.nav .has-sub>a::after{transition:none}}
+
+/* the corner control: one capsule in the brand's navy and brass. "Back to top" joins it as its upper half once you scroll */
+.fab{gap:0;filter:drop-shadow(0 10px 22px rgba(10,20,40,.26))}
+.fab-p{order:-1;margin-bottom:12px}
+.fab-top{order:0}
+.fab-b{order:1}
+.fab-b,.fab-top{background:#13284D;color:#F3F5F9;border:1px solid rgba(201,169,110,.55);box-shadow:none}
+.fab-b{width:56px;height:56px;border-radius:28px}
+.fab-b::after{display:none!important;animation:none!important}
+.fab-b:hover,.fab-top:hover{background:#1D3A6E}
+.fab-b[aria-expanded="true"]{background:#0E1C36;border-color:#C9A96E}
+.fab-top{width:56px;height:46px;border-radius:28px 28px 0 0;border-bottom:0;color:#E2CFA4}
+.fab-top .ic{width:20px;height:20px}
+.fab-top:not([hidden]) ~ .fab-b{border-radius:0 0 28px 28px;border-top:1px solid rgba(201,169,110,.35)}
+.fab-b:focus-visible,.fab-top:focus-visible{outline:2px solid #C9A96E;outline-offset:2px}
+@media (max-width:640px){.fab-b,.fab-top{width:52px}.fab-b{height:52px;border-radius:26px}.fab-top{height:42px;border-radius:26px 26px 0 0}.fab-top:not([hidden]) ~ .fab-b{border-radius:0 0 26px 26px}}

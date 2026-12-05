@@ -392,3 +392,16 @@ var WHATSAPP = '';
     }).then(function () { btn.disabled = false; btn.innerHTML = btnHtml; });
   });
 })();
+
+/* phone menu: Solutions and Industries open and close to show their pages */
+(function () {
+  var btns = document.querySelectorAll('.m-tg');
+  for (var i = 0; i < btns.length; i++) (function (b) {
+    var list = document.getElementById(b.getAttribute('aria-controls'));
+    if (!list) return;
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', on ? 'true' : 'false'); list.hidden = !on;
+    });
+  })(btns[i]);
+})();
